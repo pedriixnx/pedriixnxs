@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Um presente para você, mãe ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #8e1452, #e84b83, #ffb6c1);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+main {
+    width: 90%;
+    max-width: 600px;
+    margin: 65px auto;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+.card {
+    background: rgba(255,255,255,0.17);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 25px;
+    padding: 35px 25px;
+    box-shadow: 0 10px 40px #500b3544;
+}
+
+button {
+    padding: 14px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #b52b65;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ffe2eb;
+}
+
+.envelope {
+    font-size: 100px;
+    cursor: pointer;
+    transition: .4s;
+    display: inline-block;
+}
+
+.envelope:hover {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    animation: aparecer 1s ease;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: subir 7s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.big-heart {
+    font-size: 70px;
+    animation: pulsar 1s infinite;
+}
+
+#resposta {
+    font-size: 23px;
+    font-weight: bold;
+    margin-top: 20px;
+    min-height: 60px;
+}
+
+@keyframes subir {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes pulsar {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<!-- PRIMEIRA TELA -->
+<section class="card" id="inicio">
+
+    <div class="big-heart">❤️</div>
+
+    <h1>Olá, mamãe!</h1>
+
+    <p>
+        Preparei uma surpresa especial para você.
+        Mas antes, preciso que abra um presentinho...
+    </p>
+
+    <div class="envelope" onclick="abrirCarta()">💌</div>
+
+    <p>Toque na cartinha para abrir!</p>
+
+</section>
+
+<!-- CARTA -->
+<section class="card hidden" id="carta">
+
+    <h1>Uma cartinha para você 🌹</h1>
+
+    <p>
+        Mãe, você sabe que não sou perfeito,
+        mas existe uma coisa da qual nunca duvide:
+        meu amor por você.
+    </p>
+
+    <p>
+        Obrigado por tudo que já fez e continua
+        fazendo por mim.
+    </p>
+
+    <button onclick="proximaTela('pergunta')">
+        Continuar ❤️
+    </button>
+
+</section>
+
+<!-- PERGUNTA -->
+<section class="card hidden" id="pergunta">
+
+    <h1>Posso te fazer uma pergunta? 🥰</h1>
+
+    <p>Você sabe o quanto é importante na minha vida?</p>
+
+    <button onclick="responder(1)">Sim, eu sei! ❤️</button>
+
+    <button onclick="responder(2)">Não sei... 🥺</button>
+
+    <div id="resposta"></div>
+
+    <button id="continuar" class="hidden"
+    onclick="proximaTela('final')">
+        Ver minha surpresa 💖
+    </button>
+
+</section>
+
+<!-- FINAL -->
+<section class="card hidden" id="final">
+
+    <div class="big-heart">💗</div>
+
+    <h1>EU TE AMO, MÃE!</h1>
+
+    <p>
+        Se eu pudesse escolher novamente,
+        escolheria você como minha mãe em todas
+        as vidas.
+    </p>
+
+    <p>
+        Obrigado por ser meu porto seguro,
+        minha inspiração e uma das pessoas
+        mais importantes do meu mundo.
+    </p>
+
+    <h2>Você é insubstituível! 🌹</h2>
+
+    <br>
+
+    <button onclick="explosao()">Clique para receber um abraço 🤗</button>
+
+    <div id="abraço"></div>
+
+    <button onclick="location.reload()">Ver novamente ❤️</button>
+
+</section>
+
+</main>
+
+<script>
+
+function abrirCarta() {
+    document.getElementById("inicio").classList.add("hidden");
+    document.getElementById("carta").classList.remove("hidden");
+}
+
+function proximaTela(id) {
+    document.querySelectorAll("main section").forEach(tela => {
+        tela.classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
+}
+
+function responder(opcao) {
+    let resposta = document.getElementById("resposta");
+
+    if(opcao === 1) {
+        resposta.innerHTML = "Então nunca se esqueça disso! Você é meu mundo, mãe! ❤️";
+    } else {
+        resposta.innerHTML = "Pois vou repetir quantas vezes forem necessárias: EU TE AMO! 🥹❤️";
+    }
+
+    document.getElementById("continuar").classList.remove("hidden");
+}
+
+function criarCoracao() {
+    let coracao = document.createElement("div");
+
+    coracao.className = "heart";
+    coracao.innerHTML = ["❤️","💕","💗","💖","🌹"][Math.floor(Math.random()*5)];
+
+    coracao.style.left = Math.random()*100 + "vw";
+    coracao.style.fontSize = (20 + Math.random()*25) + "px";
+    coracao.style.animationDuration = (4 + Math.random()*5) + "s";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => coracao.remove(), 9000);
+}
+
+setInterval(criarCoracao, 400);
+
+function explosao() {
+    let abraço = document.getElementById("abraço");
+
+    abraço.innerHTML = `
+        <h1 style="font-size:45px">🤗❤️🤗</h1>
+        <h2>Um abraço bem apertado!</h2>
+        <p>Mesmo de longe, receba todo meu carinho!</p>
+        <h1>TE AMO, MÃE! ❤️</h1>
+    `;
+
+    for(let i = 0; i < 60; i++) {
+        setTimeout(criarCoracao, i * 40);
+    }
+}
+
+</script>
+
+</body>
+</html>
